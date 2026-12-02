@@ -4,12 +4,12 @@
 
 ## 어디에 풀어 놓습니까
 
-압축을 푼 폴더를 컴퓨터 어디에 두어도 됩니다. 다만 실습 폴더와는 따로 두시기 바랍니다. 이 폴더는 원본 보관용이고, 실습은 아래 다섯 개의 작업 폴더에서 진행합니다.
+압축을 푼 폴더를 컴퓨터 어디에 두어도 됩니다. 다만 실습 폴더와는 따로 두시기 바랍니다. 이 폴더는 원본 보관용이고, 실습은 아래 다섯 개의 실습 폴더에서 진행합니다.
 
-| 작업 폴더 | 쓰는 곳 | 만드는 SECTION |
+| 실습 폴더 | 쓰는 곳 | 만드는 SECTION |
 |---|---|---|
 | `mini-agent` | PART 1 전체 | SECTION 01 |
-| `morning-briefing` | CHAPTER 3과 부록 F 확장 워크숍 | SECTION 08 |
+| `morning-briefing` | CHAPTER 3과 부록 F 확장 워크숍 | SECTION 06 |
 | `work_pipeline` | CHAPTER 4 | SECTION 11 |
 | `monitoring` | CHAPTER 5 | SECTION 16 |
 | `request-board` | PART 3과 PART 4 | SECTION 20 |
@@ -39,7 +39,7 @@
 
 - 실제 업무 데이터로 옮길 때는 `00_contract.md`의 `주제`, `watchlist.md`의 원본 URL, 계약서의 완료 시각을 반드시 본인 값으로 바꿔 적으십시오. 예시 값을 그대로 두면 뒤 SECTION의 검토자가 판정할 수 없다고 되돌립니다.
 
-## PART 1 - 작업 폴더 `mini-agent`
+## PART 1 - 실습 폴더 `mini-agent`
 
 | SECTION | 파일 | 구분 | 어느 단계의 입력인지 | 복사할 위치 |
 |---|---|---|---|---|
@@ -53,20 +53,42 @@
 | 02 | `section-02/permission-boundary-01.md` | 결과 예시 | [한 걸음 더] 권한 경계 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
 | 02 | `section-02/case-campaign-surface-map.md` | 결과 예시 | 사례 「캠페인 회고」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
 | 02 | `section-02/prompts.md` | 프롬프트 | SECTION 02의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
-| 03 | `section-03/agent-contract-mini.md` | 이어 하기 | SECTION 05·06 프롬프트의 붙여 넣기 자리 | `mini-agent/` |
-| 04 | `section-04/inbox.txt` | 입력 | 3단계 만들기의 입력 파일 | `mini-agent/` |
+| 03 | `section-03/contract-memo-01.txt` | 이어 하기 | 1~5단계에서 적는 계약 메모, 6단계 프롬프트의 `[계약 메모 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 03 | `section-03/agent-contract-mini.md` | 이어 하기 | 6단계 프롬프트의 출력값, SECTION 04~06의 준비물과 `[agent-contract-mini.md 내용 붙여 넣기]` | `mini-agent/` |
+| 03 | `section-03/instruction-lines-01.md` | 결과 예시 | [한 걸음 더] 지침 파일로 옮길 네 줄 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 03 | `section-03/case-inquiry-contract.md` | 결과 예시 | 사례 「지원자 문의를 네 범주로 나누는 계약서 쓰기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 03 | `section-03/case-inquiry-contract-fix-cause.md` · `section-03/case-inquiry-contract-fix1.md` · `section-03/case-inquiry-contract-fix2.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①·②의 원인 출력과 고친 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 03 | `section-03/prompts.md` | 프롬프트 | SECTION 03의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
+| 04 | `section-04/inbox.txt` | 입력 | 4단계 프롬프트가 읽는 입력 파일 | `mini-agent/` |
 | 04 | `section-04/tests/inbox-empty.txt` | 입력 | 판정 연습 시험 B(빈 입력) | `mini-agent/tests/` |
 | 04 | `section-04/tests/inbox-ambiguous.txt` | 입력 | 판정 연습 시험 C(모호한 기한) | `mini-agent/tests/` |
-| 05 | `section-05/runtime-decision.md` | 이어 하기 | SECTION 06 7단계 프롬프트의 붙여 넣기 자리 | `mini-agent/` |
+| 04 | `section-04/run-memo-01.txt` | 이어 하기 | 2단계에서 계약서로부터 찾은 실행 값 메모 | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 04 | `section-04/today-requests-v1.md` · `section-04/today-requests-v2.md` | 결과 예시 | 4단계·6단계 프롬프트의 출력 파일 | 비교용이라 저장하지 않아도 됩니다 |
+| 04 | `section-04/check-v1.md` | 결과 예시 | 6단계 검토 기록 양식을 채운 예 | 비교용이라 저장하지 않아도 됩니다 |
+| 04 | `section-04/result-empty.md` · `section-04/result-ambiguous-v2.md` | 결과 예시 | 판정 연습 시험 B·C의 출력 파일 | 비교용이라 저장하지 않아도 됩니다 |
+| 04 | `section-04/today-requests-fix-cause.md` · `section-04/today-requests-fix1.md` · `section-04/today-requests-fix2.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①·②의 원인 출력과 고친 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 04 | `section-04/result-ambiguous.md` | 결과 예시 | 판정 연습 시험 C를 규칙 없이 실행한 출력 파일 | 비교용이라 저장하지 않아도 됩니다 |
+| 04 | `section-04/result-normal-v2.md` · `section-04/result-empty-v2.md` | 결과 예시 | 규칙을 넣은 뒤 시험 A·B를 다시 실행한 출력 파일 | 비교용이라 저장하지 않아도 됩니다 |
+| 04 | `section-04/case-reader-sort.md` | 결과 예시 | 사례 「독자 제안 여섯 건을 30분 안에 분류하기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 04 | `section-04/prompts.md` | 프롬프트 | SECTION 04의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
+| 05 | `section-05/runtime-memo-01.txt` | 이어 하기 | 1~4단계에서 적는 실행 조건 메모, 5단계 프롬프트의 `[실행 조건 메모 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 05 | `section-05/runtime-decision.md` | 이어 하기 | 5단계 프롬프트의 출력값, SECTION 06 6단계 프롬프트의 `[runtime-decision.md 내용 붙여 넣기]` | `mini-agent/` |
+| 05 | `section-05/case-monday-report-runtime.md` | 결과 예시 | 사례 「월요일 현황 보고를 온라인 단계와 내 컴퓨터 단계로 나누기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 05 | `section-05/case-monday-report-runtime-fix-cause.md` · `section-05/case-monday-report-runtime-fix1.md` · `section-05/case-monday-report-runtime-fix2.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①·②의 원인 출력과 고친 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 05 | `section-05/prompts.md` | 프롬프트 | SECTION 05의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
 | 06 | `section-06/data-policy-sample.md` | 입력 | 준비물의 데이터·보안 정책과 연결 후보 서비스 목록 | `mini-agent/` |
-| 06 | `section-06/CLAUDE.md` | 이어 하기 | 6단계 기준 폴더 지침 | 작업 폴더의 맨 위 |
-| 06 | `section-06/briefing-rules.md` | 이어 하기 | SECTION 09 검토 기준 | `morning-briefing/` |
-| 06 | `section-06/connector-permissions.md` | 이어 하기 | SECTION 08 1~2단계의 연결 상태 대조, SECTION 25 권한 목록 | `morning-briefing/` |
-| 06 | `section-06/environment-check.md` | 이어 하기 | SECTION 08 1~2단계의 연결 상태 대조 | `morning-briefing/` |
+| 06 | `section-06/briefing-rules.md` | 이어 하기 | 1단계 아침 브리핑 반복 기준, 5단계 프롬프트의 `[briefing-rules.md 내용 붙여 넣기]`, SECTION 09 검토 기준 | `morning-briefing/` |
+| 06 | `section-06/connector-permissions.md` | 이어 하기 | 3단계 커넥터 권한표, SECTION 08·25에서 다시 씀 | `mini-agent/` |
+| 06 | `section-06/CLAUDE.md` | 이어 하기 | 5단계 아침 브리핑 폴더의 지침 파일 | `morning-briefing/` |
+| 06 | `section-06/environment-memo-01.txt` | 이어 하기 | 1~4단계에서 적는 환경 메모, 6단계 프롬프트의 `[환경 메모 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 06 | `section-06/environment-check.md` | 이어 하기 | 6단계 프롬프트의 출력값, SECTION 08 1~2단계의 연결 상태 대조 | `mini-agent/` |
+| 06 | `section-06/case-team-leader-environment.md` | 결과 예시 | 사례 「팀 리더의 아침 점검에 필요한 연결만 남기기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 06 | `section-06/case-team-leader-environment-fix-cause.md` · `section-06/case-team-leader-environment-fix1.md` · `section-06/case-team-leader-environment-fix2.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①·②의 원인 출력과 고친 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 06 | `section-06/prompts.md` | 프롬프트 | SECTION 06의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
 
 `section-04/tests/inbox-empty.txt`는 내용이 없는 파일입니다. 편집기에서 열면 아무것도 보이지 않는 것이 정상입니다.
 
-## CHAPTER 3과 부록 F 확장 워크숍 - 작업 폴더 `morning-briefing`
+## CHAPTER 3과 부록 F 확장 워크숍 - 실습 폴더 `morning-briefing`
 
 | SECTION | 파일 | 구분 | 어느 단계의 입력인지 | 복사할 위치 |
 |---|---|---|---|---|
@@ -83,7 +105,7 @@
 
 `workshop/sources.md`는 SECTION 08의 것과 한 줄이 다릅니다. Slack 항목이 `수집 실패`로 되어 있어야 「수집 실패를 없음으로 표시」한 오류를 판정할 수 있기 때문입니다.
 
-## CHAPTER 4 - 작업 폴더 `work_pipeline`
+## CHAPTER 4 - 실습 폴더 `work_pipeline`
 
 | SECTION | 파일 | 구분 | 어느 단계의 입력인지 | 복사할 위치 |
 |---|---|---|---|---|
@@ -96,7 +118,7 @@
 
 `section-13/02_draft/draft.md`에는 검토자가 찾아야 할 문제가 일부러 들어 있습니다. 업무 영향의 마지막 문단에 출처 태그가 없고 근거 없는 단정이 들어 있으니, SECTION 14에서 판정하면 차단 문제 한 건이 나오는 것이 정상입니다. 제목의 범위가 넓다는 경고가 함께 나올 수 있습니다.
 
-## CHAPTER 5 - 작업 폴더 `monitoring`
+## CHAPTER 5 - 실습 폴더 `monitoring`
 
 | SECTION | 파일 | 구분 | 어느 단계의 입력인지 | 복사할 위치 |
 |---|---|---|---|---|
@@ -109,7 +131,7 @@
 
 두 스냅샷으로 비교하면 세 대상이 모두 `CHANGED`로 나옵니다. 시험 파일 두 개로 비교하면 차례로 `CHANGED`, `UNCHANGED`, `UNKNOWN`이 나옵니다. 다른 값이 나오면 baseline과 current를 거꾸로 넣지 않았는지 먼저 확인하십시오.
 
-## PART 3과 PART 4 - 작업 폴더 `request-board`
+## PART 3과 PART 4 - 실습 폴더 `request-board`
 
 | SECTION | 파일 | 구분 | 어느 단계의 입력인지 | 복사할 위치 |
 |---|---|---|---|---|
