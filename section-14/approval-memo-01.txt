@@ -1,0 +1,5 @@
+status: APPROVED
+review_file: ../03_review/review.md
+approved_by: 본인
+approved_at: 2026-07-21 15:00
+external_publish: false
