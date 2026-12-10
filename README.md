@@ -32,8 +32,8 @@
 
 | 묶음 | 고정한 날짜 |
 |---|---|
-| CHAPTER 3 아침 브리핑 | 오늘 2026-07-23, 직전 실행 2026-07-22 |
-| CHAPTER 4 업무 파이프라인 | 기간 기준일 2026-07-20, 완료 시각 2026-07-24 16:00 |
+| CHAPTER 3 아침 브리핑 | 오늘 2026-07-23(목), 직전 실행 2026-07-22(수) |
+| CHAPTER 4 업무 파이프라인 | 기간 기준일 2026-07-20(월), 완료 시각 2026-07-24(금) 16:00. SECTION 15의 새 실행은 기간 기준일 2026-07-27(월), 완료 시각 2026-07-31(금) 16:00 |
 | CHAPTER 5 모니터링 | baseline 2026-07-18, current 2026-07-19 |
 | PART 3 캡스톤 | 계약 검토 2026-07-20, 배포 2026-07-20 |
 
@@ -78,10 +78,10 @@
 | 05 | `section-05/prompts.md` | 프롬프트 | SECTION 05의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
 | 06 | `section-06/data-policy-sample.md` | 입력 | 준비물의 데이터·보안 정책과 연결 후보 서비스 목록 | `mini-agent/` |
 | 06 | `section-06/briefing-rules.md` | 이어 하기 | 1단계 아침 브리핑 반복 기준, 5단계 프롬프트의 `[briefing-rules.md 내용 붙여 넣기]`, SECTION 09 검토 기준 | `morning-briefing/` |
-| 06 | `section-06/connector-permissions.md` | 이어 하기 | 3단계 커넥터 권한표, SECTION 08·25에서 다시 씀 | `mini-agent/` |
+| 06 | `section-06/connector-permissions.md` | 이어 하기 | 3단계 커넥터 권한표(미니 에이전트용). SECTION 08 2단계는 이 표와 같은 방식으로 아침 브리핑 권한을 새로 적음, SECTION 25에서 다시 씀 | `mini-agent/` |
 | 06 | `section-06/CLAUDE.md` | 이어 하기 | 5단계 아침 브리핑 폴더의 지침 파일 | `morning-briefing/` |
 | 06 | `section-06/environment-memo-01.txt` | 이어 하기 | 1~4단계에서 적는 환경 메모, 6단계 프롬프트의 `[환경 메모 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
-| 06 | `section-06/environment-check.md` | 이어 하기 | 6단계 프롬프트의 출력값, SECTION 08 1~2단계의 연결 상태 대조 | `mini-agent/` |
+| 06 | `section-06/environment-check.md` | 이어 하기 | 6단계 프롬프트의 출력값 | `mini-agent/` |
 | 06 | `section-06/case-team-leader-environment.md` | 결과 예시 | 사례 「팀 리더의 아침 점검에 필요한 연결만 남기기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
 | 06 | `section-06/case-team-leader-environment-fix-cause.md` · `section-06/case-team-leader-environment-fix1.md` · `section-06/case-team-leader-environment-fix2.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①·②의 원인 출력과 고친 출력값 | 비교용이라 저장하지 않아도 됩니다 |
 | 06 | `section-06/prompts.md` | 프롬프트 | SECTION 06의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
@@ -92,14 +92,45 @@
 
 | SECTION | 파일 | 구분 | 어느 단계의 입력인지 | 복사할 위치 |
 |---|---|---|---|---|
-| 07 | `section-07/completion.md` | 이어 하기 | SECTION 08·09의 판정 기준, 부록 F 워크숍 1 프롬프트 | `morning-briefing/` |
-| 08 | `section-08/sources.md` | 입력 | SECTION 09 1·4·6단계의 입력 파일 | `morning-briefing/` |
-| 09 | `section-09/brief.md` | 이어 하기 | SECTION 10의 비교 대상, 부록 F 워크숍 준비물 | `morning-briefing/` |
-| 10 | `section-10/brief-2026-07-22.md` | 입력 | 「어제와 오늘을 비교합니다」의 직전 파일 | `morning-briefing/` |
+| 07 | `section-07/completion-memo-01.txt` | 이어 하기 | 1~3단계에서 적는 완료 기준 메모, 4단계 프롬프트와 잘못된 결과를 바로잡는 대화 ① 고치는 프롬프트의 `[완료 기준 메모 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 07 | `section-07/completion.md` | 이어 하기 | 4단계 프롬프트의 출력값, SECTION 08~10의 판정 기준, 부록 F 워크숍 1 | `morning-briefing/` |
+| 07 | `section-07/case-store-morning-check.md` | 결과 예시 | 사례 「온라인 쇼핑몰의 아침 점검 완료 기준 세우기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 07 | `section-07/completion-fix1-cause.md` · `section-07/completion-fix1.md` · `section-07/completion-fix2-cause.md` · `section-07/completion-fix2.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①·②의 원인 출력과 고친 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 07 | `section-07/prompts.md` | 프롬프트 | SECTION 07의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
+| 08 | `section-08/source-lines-01.txt` | 이어 하기 | 1~3단계에서 적는 수집 메모(커넥터를 연결하지 않았거나 읽지 못한 서비스는 이 파일의 줄로 채움), 5단계 프롬프트의 `[수집 메모 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 08 | `section-08/sources.md` | 이어 하기 | 5단계 프롬프트의 출력 파일, SECTION 09·10의 브리핑 자료 | `morning-briefing/` |
+| 08 | `section-08/case-support-lead-sources.md` | 결과 예시 | 사례 「고객지원 파트장의 아침 확인 자료를 서비스별로 나누기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 08 | `section-08/source-lines-02.txt` | 입력 | 잘못된 결과를 바로잡는 대화 ① 원인 프롬프트의 `[수집 메모 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 08 | `section-08/sources-fix1-cause.md` · `section-08/sources-fix1.md` · `section-08/sources-fix2.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①의 원인 출력과 ①·②의 고친 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 08 | `section-08/prompts.md` | 프롬프트 | SECTION 08의 [프롬프트 입력] 모음(3단계 Gmail·Slack·Notion 판 포함) | 복사용이라 저장하지 않아도 됩니다 |
+| 09 | `section-09/calendar-line.md` | 결과 예시 | 2단계 일정 한 줄 프롬프트의 답변 | 비교용이라 저장하지 않아도 됩니다 |
+| 09 | `section-09/brief.md` | 이어 하기 | 3단계 프롬프트의 출력 파일, SECTION 10의 준비물(어제와 오늘 비교에는 쓰지 않음), 부록 F 워크숍 준비물 | `morning-briefing/` |
+| 09 | `section-09/review-report.md` | 결과 예시 | 4단계 새 대화 검토의 출력 파일 | 비교용이라 저장하지 않아도 됩니다 |
+| 09 | `section-09/brief-with-error.md` | 입력 | 5단계 검토 시험과 잘못된 결과를 바로잡는 대화 ①의 검토 대상, 6단계와 바로잡는 대화 ②의 고칠 파일 | `morning-briefing/tests/` |
+| 09 | `section-09/review-report-error.md` | 결과 예시 | 5단계 검토 시험의 출력 파일(6단계 프롬프트가 읽는 검토 결과) | 비교용이라 저장하지 않아도 됩니다 |
+| 09 | `section-09/brief-fixed.md` | 결과 예시 | 6단계 프롬프트의 출력 파일 | 비교용이라 저장하지 않아도 됩니다 |
+| 09 | `section-09/review-report-fixed.md` | 결과 예시 | 6단계 끝 고친 파일 다시 검토의 출력 파일 | 비교용이라 저장하지 않아도 됩니다 |
+| 09 | `section-09/case-handover-review.md` | 결과 예시 | 사례 「야간 근무 기록으로 쓴 인수인계 세 줄 검토하기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 09 | `section-09/review-fix-cause.md` · `section-09/review-fix1.md` · `section-09/brief-fix-cause.md` · `section-09/brief-fix2.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①·②의 원인 출력과 고친 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 09 | `section-09/prompts.md` | 프롬프트 | SECTION 09의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
+| 10 | `section-10/brief-2026-07-22.md` | 입력 | 준비물의 어제 브리핑, 4단계 직접 실행에서 비교하는 앞 파일 | `morning-briefing/` |
+| 10 | `section-10/schedule-memo-01.txt` | 이어 하기 | 1~3단계에서 적는 예약 운영 메모, 4단계 프롬프트의 `[예약 운영 메모 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 10 | `section-10/brief-2026-07-23.md` · `section-10/change-log.md` | 결과 예시 | 4단계에서 예약 지침을 한 번 직접 실행한 출력 파일 | 비교용이라 저장하지 않아도 됩니다 |
+| 10 | `section-10/change-log-rerun.md` | 결과 예시 | 5단계에서 같은 프롬프트를 다시 보내 멈춘 뒤의 change-log.md | 비교용이라 저장하지 않아도 됩니다 |
+| 10 | `section-10/sources-two-failures.md` | 입력 | 5단계 끝 기록 조건 예(Slack · Notion 줄이 수집 실패인 sources.md) | 시험할 때만 sources.md 대신 둡니다 |
+| 10 | `section-10/change-log-two-failures.md` | 결과 예시 | 위 파일로 4단계 지침을 실행했을 때의 change-log.md | 비교용이라 저장하지 않아도 됩니다 |
+| 10 | `section-10/delivery-log.md` | 결과 예시 | [한 걸음 더] 「세 번 연속 정상 뒤 나에게만 보내기」에서 쌓이는 기록의 예(가상의 값) | 비교용이라 저장하지 않아도 됩니다 |
+| 10 | `section-10/case-shipping-schedule.md` | 결과 예시 | 사례 「출고 현황 요약을 컴퓨터가 켜진 시각에 예약하기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 10 | `section-10/case-direct-send-fix-cause.md` · `section-10/case-direct-send-fix1.md` · `section-10/case-early-schedule-fix-cause.md` · `section-10/case-early-schedule-fix2.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①·②의 원인 출력과 고친 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 10 | `section-10/prompts.md` | 프롬프트 | SECTION 10의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
 | 워크숍 | `workshop/sources.md` | 입력 | 워크숍 3 블라인드 검토 세트의 원본 입력 | 워크숍용 새 폴더 |
 | 워크숍 | `workshop/sample-a.md` ~ `sample-d.md` | 입력 | 워크숍 3의 검토 대상 네 개 | 같은 폴더 |
 | 워크숍 | `workshop/blind-review-answers.md` | 정답표 | 검토를 마친 뒤 대조 | 같은 폴더 |
 | 워크숍 | `workshop/operations-log.md` | 입력 | 워크숍 4 마지막 분석 프롬프트 | 같은 폴더 |
+
+SECTION 09의 `brief-with-error.md`는 결과 예시 brief.md에서 제목의 날짜와 1번 줄의 장소, 두 곳을 일부러 바꾼 파일입니다. 5단계에서 검토하면 기준 1과 기준 5가 수정 필요로 나오고 나머지 다섯 기준은 통과로 나오는 것이 정상입니다.
+
+SECTION 10부터는 브리핑을 날짜를 붙인 brief-YYYY-MM-DD.md로 날마다 새로 저장합니다. 날짜가 없는 SECTION 09의 brief.md와 tests 폴더의 파일은 지우지 말고 그대로 두십시오. 어제와 오늘 비교에는 쓰이지 않습니다.
 
 `workshop/blind-review-answers.md`는 검토를 마친 뒤에 여십시오. 먼저 읽으면 블라인드 검토가 되지 않습니다.
 
@@ -109,14 +140,54 @@
 
 | SECTION | 파일 | 구분 | 어느 단계의 입력인지 | 복사할 위치 |
 |---|---|---|---|---|
-| 11 | `section-11/00_contract.md` | 이어 하기 | SECTION 12~15 전 단계의 판정 기준 | `work_pipeline/` |
-| 12 | `section-12/source-candidates-raw.md` | 입력 | 3단계 수집 요청에 붙여 넣는 후보 목록 | 붙여 넣기용 |
-| 12 | `section-12/01_sources/source_index.md` | 이어 하기 | SECTION 13·14·15의 입력 | `work_pipeline/01_sources/` |
-| 13 | `section-13/02_draft/draft.md` | 이어 하기 | SECTION 14의 검토 대상 | `work_pipeline/02_draft/` |
-| 15 | `section-15/new-source-candidates.md` | 입력 | 준비물의 「새 실험용 자료 세 건」 | 붙여 넣기용 |
-| 15 | `section-15/run_log.md` | 이어 하기 | SECTION 25의 최근 실행 기록 | `work_pipeline/` |
+| 11 | `section-11/candidate-memo-01.txt` | 이어 하기 | 1~3단계에서 적는 후보 비교 메모, 4단계 프롬프트의 `[후보 비교 메모 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 11 | `section-11/contract-step4.md` | 결과 예시 | 4단계 프롬프트의 출력값(필수 구성 줄을 고치기 전) | 비교용이라 저장하지 않아도 됩니다 |
+| 11 | `section-11/contract-test-01.md` | 결과 예시 | 5단계 실패 예시로 계약을 시험한 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 11 | `section-11/00_contract.md` | 이어 하기 | 6단계에서 저장하는 계약 파일(필수 구성 줄을 5단계 작업메모대로 고친 판), SECTION 12~15 전 단계의 판정 기준 | `work_pipeline/` |
+| 11 | `section-11/case-meeting-actions-contract.md` | 결과 예시 | 사례 「회의 후속 조치 보고를 판정할 수 있는 계약으로 바꾸기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 11 | `section-11/case-meeting-actions-fix-cause.md` · `section-11/case-meeting-actions-fix1.md` · `section-11/case-meeting-actions-fix2.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①의 원인 출력과 ①·②의 고친 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 11 | `section-11/prompts.md` | 프롬프트 | SECTION 11의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
+| 12 | `section-12/source-candidates-raw.md` | 입력 | 5단계 프롬프트가 읽는 수집 후보 목록, 잘못된 결과를 바로잡는 대화 ①·② 원인 프롬프트의 `[source-candidates-raw.md 내용 붙여 넣기]` | `work_pipeline/` |
+| 12 | `section-12/collect-memo-01.txt` | 이어 하기 | 2~3단계에서 정한 값을 정리한 수집 메모, 5단계 프롬프트의 `[수집 메모 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 12 | `section-12/01_sources/source_index.md` | 이어 하기 | 5단계 프롬프트의 출력 파일, SECTION 13~15의 준비물. SECTION 12 실습 중에는 복사하지 말고 비교할 때만 여십시오 | `work_pipeline/01_sources/` |
+| 12 | `section-12/case-duplicate-cards.md` | 결과 예시 | 사례 「같은 공지를 다룬 기사 세 건을 독립 자료 한 건으로 세기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 12 | `section-12/fix1-cause.md` · `section-12/fix1-collect-only.md` · `section-12/fix2-cause.md` · `section-12/fix2-status-format.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①·②의 원인 출력과 고친 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 12 | `section-12/prompts.md` | 프롬프트 | SECTION 12의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
+| 13 | `section-13/draft-memo-01.txt` | 이어 하기 | 2~3단계에서 정리하는 초안 조건 메모. 같은 값이 4단계 프롬프트에 이미 들어 있습니다 | 확인용이라 저장하지 않아도 됩니다 |
+| 13 | `section-13/draft-step4.md` | 결과 예시 | 4단계에서 처음 만든 초안(분량이 하한보다 짧은 예). 5단계에서 이 이름으로 바꿔 남깁니다 | 비교용이라 저장하지 않아도 됩니다 |
+| 13 | `section-13/draft-check.md` | 결과 예시 | 5단계 출처 태그와 구조 검사 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 13 | `section-13/02_draft/draft.md` | 이어 하기 | 5단계 분량을 늘리는 프롬프트가 draft.md로 저장한 완성본, SECTION 14·15의 준비물 | `work_pipeline/02_draft/` |
+| 13 | `section-13/source_index-blocked.md` | 입력 | [한 걸음 더] 멈춤 시험에서 4단계 프롬프트가 읽는 자료 목록(판정 BLOCKED) | `work_pipeline-test/01_sources/`에 `source_index.md`라는 이름으로 |
+| 13 | `section-13/result-blocked.md` | 결과 예시 | [한 걸음 더] 멈춤 시험에서 초안을 만들지 않고 멈춘 답변 | 비교용이라 저장하지 않아도 됩니다 |
+| 13 | `section-13/case-price-note.md` | 결과 예시 | 사례 「요금 변경 자료 카드 두 장으로 주간 노트 쓰기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 13 | `section-13/draft-fix1-cause.md` · `section-13/draft-fix1.md` · `section-13/draft-fix2-cause.md` · `section-13/draft-fix2.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①·②의 원인 출력과 고친 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 13 | `section-13/prompts.md` | 프롬프트 | SECTION 13의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
+| 14 | `section-14/review-checklist-01.txt` | 이어 하기 | 1단계에서 계약 파일로 만드는 검토표, 2·4단계 프롬프트의 `[검토표 붙여 넣기]`, SECTION 15 5단계 재검토 | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 14 | `section-14/draft-with-issue.md` | 입력 | 2단계 검토 시험의 검토 대상, 잘못된 결과를 바로잡는 대화 ①·②의 `[초안 붙여 넣기]` | `work_pipeline/02_draft/` |
+| 14 | `section-14/03_review/review_01.md` | 이어 하기 | 2단계 프롬프트의 출력 파일, 3단계 수정 요청의 입력, SECTION 15의 준비물 | `work_pipeline/03_review/` |
+| 14 | `section-14/02_draft/draft-v2.md` | 이어 하기 | 3단계 프롬프트의 출력 파일, 4단계 재검토의 대상, SECTION 15의 준비물 | `work_pipeline/02_draft/` |
+| 14 | `section-14/03_review/review.md` | 이어 하기 | 4단계 새 대화 재검토의 출력 파일, 5단계 프롬프트의 입력, SECTION 15의 준비물 | `work_pipeline/03_review/` |
+| 14 | `section-14/approval-memo-01.txt` | 이어 하기 | 4단계에서 사람이 적는 승인 메모, 5단계 프롬프트의 `[사람 승인 메모 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 14 | `section-14/04_publish/final.md` | 이어 하기 | 5단계 프롬프트의 출력 파일(발행 후보), SECTION 15 5단계에서 final_2026-07-20.md로 이름을 바꾸는 지난주 발행본 | `work_pipeline/04_publish/` |
+| 14 | `section-14/case-denominator-review.md` | 결과 예시 | 사례 「전환 수는 맞지만 결론이 틀린 캠페인 노트 검토하기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 14 | `section-14/review-vague.md` · `section-14/review-vague-fix.md` · `section-14/review-strict.md` · `section-14/review-strict-fix.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①·②의 원인 출력과 고친 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 14 | `section-14/prompts.md` | 프롬프트 | SECTION 14의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
+| 15 | `section-15/pipeline-memo-01.txt` | 이어 하기 | 1~2단계에서 적는 메모, 2단계 프롬프트의 `[1~2단계 메모 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 15 | `section-15/pipeline_run.md` | 결과 예시 | 2단계 프롬프트의 출력 파일(실행 명세) | 비교용이라 저장하지 않아도 됩니다 |
+| 15 | `section-15/new-source-candidates.md` | 입력 | 준비물의 새 자료 세 건, 3단계 순서 실행의 수집 후보 | `work_pipeline/` |
+| 15 | `section-15/run-2026-07-27-01/01_sources/source_index.md` · `section-15/run-2026-07-27-01/02_draft/draft.md` · `section-15/run-2026-07-27-01/03_review/review_run.md` | 결과 예시 | 3단계 순서 실행의 수집 · 초안 · 검토 출력 파일(검토 파일은 5단계에서 review_run.md로 이름을 바꾼 것) | 비교용이라 저장하지 않아도 됩니다 |
+| 15 | `section-15/run_log.md` | 이어 하기 | 3·4단계 실행 기록(Run 2026-07-27-01과 Run 2026-07-27-02), SECTION 25의 최근 실행 기록 | `work_pipeline/` |
+| 15 | `section-15/run-2026-07-27-01/03_review/review.md` | 결과 예시 | 5단계 새 대화 재검토의 출력 파일(PASS) | 비교용이라 저장하지 않아도 됩니다 |
+| 15 | `section-15/run-2026-07-27-01/04_publish/final.md` | 결과 예시 | 5단계에서 승인 값을 적은 뒤 SECTION 14 5단계 프롬프트로 만든 발행 후보 | 비교용이라 저장하지 않아도 됩니다 |
+| 15 | `section-15/case-meeting-collect.md` | 결과 예시 | 사례 「회의록 다섯 개를 후속 조치 파이프라인에 넣기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 15 | `section-15/fix1-run_log.md` · `section-15/fix2-checklist.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①·②의 고친 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 15 | `section-15/prompts.md` | 프롬프트 | SECTION 15의 [프롬프트 입력] 모음(5단계 새 대화 재검토 프롬프트 포함) | 복사용이라 저장하지 않아도 됩니다 |
 
-`section-13/02_draft/draft.md`에는 검토자가 찾아야 할 문제가 일부러 들어 있습니다. 업무 영향의 마지막 문단에 출처 태그가 없고 근거 없는 단정이 들어 있으니, SECTION 14에서 판정하면 차단 문제 한 건이 나오는 것이 정상입니다. 제목의 범위가 넓다는 경고가 함께 나올 수 있습니다.
+같은 단계의 결과가 두 판으로 들어 있는 곳이 있습니다. SECTION 11의 `contract-step4.md`는 4단계 출력 그대로이고, `00_contract.md`는 필수 구성 줄 하나를 고쳐 저장한 완성본입니다. SECTION 13의 `draft-step4.md`는 분량이 하한보다 짧게 나온 4단계 출력이고, `02_draft/draft.md`는 분량을 늘려 저장한 완성본입니다. 다음 SECTION으로 이어 갈 때는 완성본을 쓰십시오.
+
+SECTION 14의 `draft-with-issue.md`에는 검토자가 찾아야 할 문제가 일부러 들어 있습니다. SECTION 13의 완성본 draft.md에서 업무 영향 구역의 영향 항목 끝(질문 목록 앞)에 출처 태그 없이 단정하는 문장 한 줄만 더한 파일입니다. 2단계에서 판정하면 overall이 FAIL이고, 그 한 문장이 출처 추적(R-6)과 근거 없는 단정(R-7)에 함께 걸려 blocking_issues가 2로 나오는 경우가 많고, R-7 하나로만 판정해 1이 나오기도 합니다. 어느 쪽이든 overall은 FAIL입니다. 어떤 문장인지는 2단계 결과를 본 뒤에 확인하십시오.
+
+SECTION 15의 `run-2026-07-27-01` 폴더는 결과 예시를 실행 하나로 묶어 둔 것입니다. 실습 폴더에는 이런 폴더가 생기지 않고, 순서 실행은 `work_pipeline`의 01_sources · 02_draft · 03_review 파일을 새 결과로 바꿉니다. 3단계 순서 실행은 발행 직전에 멈추는 것이 정상입니다. 5단계에서 새 대화로 다시 검토하고, 사람이 승인 값을 적은 뒤 지난주 final.md의 이름을 바꾸고 SECTION 14 5단계 프롬프트로 발행 후보를 만듭니다. 이 폴더의 04_publish/final.md가 그렇게 만든 결과 예시입니다.
 
 ## CHAPTER 5 - 실습 폴더 `monitoring`
 
@@ -150,7 +221,6 @@
 
 | SECTION | 이유 |
 |---|---|
-| 14 | 필요한 입력이 SECTION 11~13의 파일로 모두 채워집니다. |
 | 19 | `alert_state.md`는 이 SECTION에서 처음 만들어지는 파일이라 미리 드리지 않습니다. |
 | 22 | 코드 세 파일은 직접 만드는 단계입니다. 완성 코드를 넣으면 실습이 성립하지 않습니다. |
 
