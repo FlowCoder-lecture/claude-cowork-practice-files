@@ -1,0 +1,18 @@
+비교 메모
+
+1. 비교할 파일
+- baseline: snapshots/2026-07-18.md
+- current: snapshots/2026-07-19.md
+- comparison_timezone: Asia/Seoul
+
+2. 정규화 규칙
+- price: 통화 코드 + 숫자 + 결제 주기 (예: KRW 19000 monthly). 통화와 주기는 지우지 않고, 환율로 바꾸지 않는다.
+- date: YYYY-MM-DDTHH:MM:SS+09:00. 시간대 표기가 없으면 스냅샷 카드의 timezone을 쓴다.
+- text: 양끝 공백 제거, 연속 공백 하나로 축소. 낱말과 문장부호는 지우지 않는다.
+
+3. 다섯 상태
+- NEW: baseline에 없고 current에 있음
+- CHANGED: 두 파일 모두 값이 있고, 정규화한 값이 다름
+- REMOVED: baseline에 값이 있고, current는 status가 OK인데 값이 없음
+- UNCHANGED: 정규화한 값이 같음
+- UNKNOWN: 어느 한쪽의 status가 OK가 아니거나, 비교에 필요한 값이 없음

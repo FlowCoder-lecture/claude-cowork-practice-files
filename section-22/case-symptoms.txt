@@ -1,0 +1,62 @@
+[비품 요청 정리판 첫 버전 시험 메모]
+시험일: 2026-07-20(월)
+브라우저: Chrome
+
+증상 1: 「A4 용지 2상자 / 도현 / 대기」를 등록 버튼으로 한 번 등록했는데 목록에 같은 줄이 두 개 생김
+증상 2: 요청 두 건을 등록(증상 1 때문에 요청마다 줄이 두 개씩 생김) → 첫 요청의 줄 하나를 「완료」로 바꿈 → 요청 한 건을 더 등록 → 새로 고침. 처음 두 요청과 「완료」 상태는 남았는데, 마지막에 등록한 요청은 두 줄 모두 사라짐
+
+[app.js 일부]
+const form = document.querySelector("#request-form");
+const list = document.querySelector("#request-list");
+const message = document.querySelector("#form-message");
+let requests = loadRequests();
+render();
+
+function setupForm() {
+  form.addEventListener("submit", (event) => addRequest(event));
+}
+
+function setupList() {
+  list.addEventListener("change", (event) => changeStatus(event));
+}
+
+setupForm();
+// 상태 변경 조각을 붙일 때 추가한 줄
+setupForm();
+setupList();
+
+function addRequest(event) {
+  event.preventDefault();
+  const title = form.elements.title.value.trim();
+  if (!title) {
+    message.textContent = "요청 제목을 입력하세요.";
+    return;
+  }
+  requests.unshift({ id: createId(), title, owner: form.elements.owner.value.trim() || "미지정", status: "대기" });
+  render();
+  message.textContent = "요청을 등록했습니다.";
+}
+
+function changeStatus(event) {
+  const item = requests.find((r) => r.id === event.target.dataset.id);
+  item.status = event.target.value;
+  saveRequests();
+  render();
+}
+
+function createId() {
+  return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function saveRequests() {
+  localStorage.setItem("supply-board-v1", JSON.stringify(requests));
+}
+
+function loadRequests() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("supply-board-v1"));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}

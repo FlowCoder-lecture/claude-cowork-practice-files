@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>업무 요청 정리판</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="zone">
+    <h1>업무 요청 정리판</h1>
+    <p>이 브라우저에만 저장됩니다</p>
+  </header>
+
+  <main>
+    <section class="zone" aria-label="요청 입력">
+      <form id="request-form" novalidate>
+        <div class="field">
+          <label for="title">요청 제목</label>
+          <input id="title" name="title" type="text" maxlength="80" autocomplete="off" aria-describedby="title-error">
+          <p id="title-error" class="error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="owner">담당자</label>
+          <input id="owner" name="owner" type="text" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="status">상태</label>
+          <select id="status" name="status">
+            <option value="대기" selected>대기</option>
+            <option value="진행">진행</option>
+            <option value="완료">완료</option>
+          </select>
+        </div>
+        <button type="submit">요청 등록</button>
+        <p id="result" class="result" role="status"></p>
+      </form>
+    </section>
+
+    <section class="zone" aria-label="요청 목록">
+      <p id="count">요청 0건</p>
+      <ul id="list" class="list"></ul>
+      <p id="empty">등록된 요청이 없습니다.</p>
+    </section>
+  </main>
+
+  <footer class="zone">
+    <p class="build">build: rc1</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

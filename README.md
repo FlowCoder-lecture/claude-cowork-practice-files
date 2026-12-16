@@ -12,7 +12,7 @@
 | `morning-briefing` | CHAPTER 3과 부록 F 확장 워크숍 | SECTION 06 |
 | `work_pipeline` | CHAPTER 4 | SECTION 11 |
 | `monitoring` | CHAPTER 5 | SECTION 16 |
-| `request-board` | PART 3과 PART 4 | SECTION 20 |
+| `request-board` | PART 3 | SECTION 20 |
 
 파일을 옮길 때는 아래 표의 「복사할 위치」를 그대로 따르십시오. 폴더 이름의 글자 하나만 달라도 다음 SECTION이 파일을 찾지 못합니다.
 
@@ -35,7 +35,7 @@
 | CHAPTER 3 아침 브리핑 | 오늘 2026-07-23(목), 직전 실행 2026-07-22(수) |
 | CHAPTER 4 업무 파이프라인 | 기간 기준일 2026-07-20(월), 완료 시각 2026-07-24(금) 16:00. SECTION 15의 새 실행은 기간 기준일 2026-07-27(월), 완료 시각 2026-07-31(금) 16:00 |
 | CHAPTER 5 모니터링 | baseline 2026-07-18, current 2026-07-19 |
-| PART 3 캡스톤 | 계약 검토 2026-07-20, 배포 2026-07-20 |
+| PART 3 업무 요청 정리판 | 계약 검토 2026-07-20, 배포 2026-07-20 |
 
 - 실제 업무 데이터로 옮길 때는 `00_contract.md`의 `주제`, `watchlist.md`의 원본 URL, 계약서의 완료 시각을 반드시 본인 값으로 바꿔 적으십시오. 예시 값을 그대로 두면 뒤 SECTION의 검토자가 판정할 수 없다고 되돌립니다.
 
@@ -193,37 +193,103 @@ SECTION 15의 `run-2026-07-27-01` 폴더는 결과 예시를 실행 하나로 �
 
 | SECTION | 파일 | 구분 | 어느 단계의 입력인지 | 복사할 위치 |
 |---|---|---|---|---|
-| 16 | `section-16/watchlist.md` | 이어 하기 | SECTION 17·18·19의 판정 기준 | `monitoring/` |
-| 17 | `section-17/snapshots/2026-07-18.md` | 입력 | SECTION 18 비교의 baseline | `monitoring/snapshots/` |
-| 17 | `section-17/snapshots/2026-07-19.md` | 입력 | SECTION 18 비교의 current | `monitoring/snapshots/` |
-| 17 | `section-17/tests/test_fixture_previous.md` | 입력 | SECTION 18 5단계 비교기 시험 | `monitoring/tests/` |
-| 17 | `section-17/tests/test_fixture_current.md` | 입력 | SECTION 18 5단계 비교기 시험 | `monitoring/tests/` |
-| 18 | `section-18/changes/2026-07-19.md` | 이어 하기 | SECTION 19 알림 선별의 입력 | `monitoring/changes/` |
+| 16 | `section-16/watch-memo-01.txt` | 이어 하기 | 1~5단계에서 적는 관찰 메모, 6단계 프롬프트의 `[관찰 메모 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 16 | `section-16/watchlist-step6.md` | 결과 예시 | 6단계 프롬프트의 출력값(7단계에서 기준선을 승인하기 전) | 비교용이라 저장하지 않아도 됩니다 |
+| 16 | `section-16/watchlist.md` | 이어 하기 | 7단계에서 기준선을 승인하고 8단계에서 저장하는 관찰 목록, SECTION 17~19의 준비물과 판정 기준 | `monitoring/` |
+| 16 | `section-16/case-frequency-table.md` | 결과 예시 | 사례 「세 대상의 변화 속도로 첫 확인 주기를 다르게 정하기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 16 | `section-16/fix1-cause.md` · `section-16/fix1-split-cards.md` · `section-16/fix2-cause.md` · `section-16/fix2-monthly-baseline.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①·②의 원인 출력과 고친 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 16 | `section-16/prompts.md` | 프롬프트 | SECTION 16의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
+| 17 | `section-17/raw/2026-07-18_W01_web.txt` · `section-17/raw/2026-07-18_W02_rss.txt` · `section-17/raw/2026-07-18_W03_web.txt` · `section-17/raw/2026-07-19_W01_web.txt` · `section-17/raw/2026-07-19_W02_rss.txt` · `section-17/raw/2026-07-19_W03_web.txt` | 입력 | 2단계에서 폴더째 넣는 수집 원문 여섯 개, 6단계 프롬프트가 읽는 입력 | `monitoring/raw/` |
+| 17 | `section-17/snapshot-memo-01.txt` | 이어 하기 | 3~4단계에서 적는 스냅샷 메모, 6단계 프롬프트의 `[스냅샷 메모 붙여 넣기]`([한 걸음 더]에서는 collected_at 줄을 빼고 붙여 넣음) | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 17 | `section-17/snapshots/2026-07-18.md` · `section-17/snapshots/2026-07-19.md` | 이어 하기 | 6단계 프롬프트의 출력 파일, SECTION 18 비교의 baseline과 current. SECTION 17 실습 중에는 복사하지 말고 비교할 때만 여십시오 | `monitoring/snapshots/` |
+| 17 | `section-17/tests/test_fixture_previous.md` · `section-17/tests/test_fixture_current.md` | 입력 | 7단계에서 넣는 시험 파일, SECTION 18 5단계 비교 규칙 시험의 baseline과 current | `monitoring/tests/` |
+| 17 | `section-17/case-three-routes.md` | 결과 예시 | 사례 「같은 변경 기록을 세 경로에서 받아 스냅샷 한 건으로 묶기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 17 | `section-17/fix1-raw-2026-07-20.txt` | 입력 | 잘못된 결과를 바로잡는 대화 ① 원인 프롬프트의 `[fix1-raw-2026-07-20.txt 내용 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 17 | `section-17/fix1-cause.md` · `section-17/fix1-error-record.md` · `section-17/fix2-cause.md` · `section-17/fix2-split-values.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①·②의 원인 출력과 고친 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 17 | `section-17/prompts.md` | 프롬프트 | SECTION 17의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
+| 18 | `section-18/compare-memo-01.txt` | 이어 하기 | 1~3단계에서 적는 비교 메모, 4단계 프롬프트의 `[비교 메모 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 18 | `section-18/changes/2026-07-19.md` | 이어 하기 | 4단계 프롬프트의 출력 파일, SECTION 19 5·6단계가 읽는 변화 기록 | `monitoring/changes/` |
+| 18 | `section-18/tests/test_result.md` | 결과 예시 | 5단계에서 시험 파일 두 개를 비교한 출력 파일 | 비교용이라 저장하지 않아도 됩니다 |
+| 18 | `section-18/case-price-deadline.md` | 결과 예시 | 사례 「표기만 바뀐 단가와 앞당겨진 입찰 마감 구분하기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 18 | `section-18/fix-error-not-removed.md` · `section-18/fix-currency-change.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①·②의 고친 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 18 | `section-18/prompts.md` | 프롬프트 | SECTION 18의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
+| 19 | `section-19/alert-rules-memo-01.txt` | 이어 하기 | 1~4단계에서 적는 알림 규칙 메모, 5·6단계 프롬프트의 `[알림 규칙 메모 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 19 | `section-19/alerts/2026-07-19.md` | 결과 예시 | 5단계 프롬프트의 출력 파일에 6단계 다시 실행의 「# 다시 실행」 구역이 덧붙은 판 | 비교용이라 저장하지 않아도 됩니다 |
+| 19 | `section-19/alert_state.md` | 이어 하기 | 5단계 프롬프트의 출력 파일(6단계 뒤에도 같음), SECTION 25에서 자동화의 실행 기록을 점검할 때 다시 씀. SECTION 19 실습 중에는 복사하지 말고 비교할 때만 여십시오 | `monitoring/` |
+| 19 | `section-19/case-daily-limit.md` | 결과 예시 | 사례 「하루 한 건으로 줄인 알림에서 같은 점수 두 건 가운데 하나 고르기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 19 | `section-19/gate-bad.md` · `section-19/gate-fix.md` · `section-19/dedupe-key-bad.md` · `section-19/dedupe-key-fix.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①(게이트)·②(중복 키)의 원인 출력과 고친 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 19 | `section-19/prompts.md` | 프롬프트 | SECTION 19의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
 
-두 스냅샷으로 비교하면 세 대상이 모두 `CHANGED`로 나옵니다. 시험 파일 두 개로 비교하면 차례로 `CHANGED`, `UNCHANGED`, `UNKNOWN`이 나옵니다. 다른 값이 나오면 baseline과 current를 거꾸로 넣지 않았는지 먼저 확인하십시오.
+SECTION 16의 결과는 두 판으로 들어 있습니다. `watchlist-step6.md`는 6단계 출력 그대로라 세 카드의 baseline_status가 DRAFT이고 승인 기록의 확인한 사람과 시각 칸이 비어 있습니다. `watchlist.md`는 7단계에서 사람이 기준선을 확인해 HUMAN_APPROVED로 바꾸고 승인 기록을 채운 완성본입니다. 다음 SECTION으로 이어 갈 때는 완성본을 쓰십시오.
 
-## PART 3과 PART 4 - 실습 폴더 `request-board`
+SECTION 17은 `raw` 폴더를 통째로 `monitoring` 폴더 바로 아래에 넣고, 빈 `snapshots` 폴더에서 시작합니다. `fix1-error-record.md`는 연습용 날짜(7월 20일)의 스냅샷이라 `monitoring` 폴더에 저장하지 않습니다.
+
+두 스냅샷으로 비교하면 세 대상이 모두 `CHANGED`로 나옵니다. W02는 같은 항목 안의 띄어쓰기 수정(「검색필터 개선」이 「검색 필터 개선」으로 바뀜)이라 watchlist.md의 무시 변화에 해당하지만, SECTION 18은 무시 변화를 적용하지 않고 state를 그대로 둔 채 note에만 적습니다. 이 변화는 SECTION 19가 점수 -3으로 「기록」에 보내 알림에서 뺍니다. 그래서 즉시 알림 후보는 W01과 W03 두 건입니다.
+
+시험 파일 두 개로 비교하면 차례로 `CHANGED`, `UNCHANGED`, `UNKNOWN`이 나옵니다. `test_result.md`의 첫 줄은 `# Changes 2026-07-19`로 나올 수 있습니다. 시험 결과라는 것은 tests 폴더에 있다는 점과 baseline · current 줄의 시험 파일 경로로 구분합니다. 다른 값이 나오면 SECTION 18 2단계의 정규화 규칙과 3단계의 상태 정의를 먼저 확인하십시오. W03이 `REMOVED`로 나오면 상태 검사가 비교보다 뒤에 있는 것입니다.
+
+SECTION 19의 `alerts/2026-07-19.md`는 6단계까지 실행한 뒤의 파일이라 아래쪽에 「# 다시 실행」 구역이 함께 있습니다. 다시 실행에서는 W01과 W03이 중복으로 억제되고 `alert_state.md`는 바뀌지 않습니다. SECTION 19를 시작할 때 `monitoring` 폴더에 alerts 폴더나 `alert_state.md`가 이미 있으면 다른 이름으로 옮겨 두십시오. 5단계 첫 실행은 `alert_state.md`가 없어 「대조할 이력 없음」으로 시작하는 것이 정상입니다.
+
+## PART 3 - 실습 폴더 `request-board`
 
 | SECTION | 파일 | 구분 | 어느 단계의 입력인지 | 복사할 위치 |
 |---|---|---|---|---|
-| 20 | `section-20/project-contract.md` | 이어 하기 | SECTION 21~26의 판정 기준 | `request-board/` |
-| 20 | `section-20/CLAUDE.md` | 이어 하기 | 캡스톤을 여는 모든 세션의 지침 | `request-board/` |
-| 20 | `section-20/tests/acceptance.md` | 이어 하기 | SECTION 22·23·26의 합격 시험 | `request-board/tests/` |
-| 21 | `section-21/screen-spec.md` | 이어 하기 | SECTION 22 구현 요청의 입력 | `request-board/` |
-| 21 | `section-21/sample-list-data.txt` | 입력 | 6단계 목록 높이 확인, SECTION 22 화면 확인 | 붙여 넣기용 |
-| 23 | `section-23/release-check.md` | 이어 하기 | SECTION 25·26의 실행 기록 | `request-board/` |
-| 24 | `section-24/monitor-contract.md` | 이어 하기 | SECTION 25·26의 자동화 계약 | `request-board/` |
+| 20 | `section-20/contract-memo-01.txt` | 이어 하기 | 1~4단계에서 적는 계약 메모 열한 줄, 5단계 프롬프트의 `[계약 메모 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 20 | `section-20/contract-step5.md` | 결과 예시 | 5단계 프롬프트의 출력값(6단계에서 검토해 저장하기 전) | 비교용이라 저장하지 않아도 됩니다 |
+| 20 | `section-20/project-contract.md` | 이어 하기 | 6단계에서 계약 상태를 APPROVED로 바꿔 저장하는 계약서, 7단계 프롬프트가 읽는 파일, SECTION 21~24의 판정 기준, SECTION 25의 점검 자료 | `request-board/` |
+| 20 | `section-20/CLAUDE.md` | 이어 하기 | 7단계 프롬프트의 출력 파일, `request-board` 폴더를 연결한 모든 대화의 지침 | `request-board/` |
+| 20 | `section-20/tests/acceptance.md` | 이어 하기 | 7단계 프롬프트의 출력 파일, SECTION 21~24에서 번호를 바꾸지 않고 쓰는 합격 시험 A1~A6 | `request-board/tests/` |
+| 20 | `section-20/contract-review-01.md` | 결과 예시 | [한 걸음 더] 계약서만 읽은 검토자 질문 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 20 | `section-20/case-request-scope.md` | 결과 예시 | 사례 「회의 뒤 붙은 요구 다섯 개를 이번 버전과 다음 버전으로 나누기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 20 | `section-20/case-contract-login-cause.md` · `section-20/case-contract-login-fix.md` · `section-20/case-acceptance-vague-cause.md` · `section-20/case-acceptance-fix.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①(계약)·②(합격 시험)의 원인 출력과 고친 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 20 | `section-20/prompts.md` | 프롬프트 | SECTION 20의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
+| 21 | `section-21/screen-memo-01.txt` | 이어 하기 | 1~5단계에서 적는 화면 메모, 6단계 프롬프트의 `[screen-memo-01.txt 내용 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 21 | `section-21/screen-spec-step6.md` | 결과 예시 | 6단계 프롬프트의 출력 파일(상태 전이표를 더하기 전) | 비교용이라 저장하지 않아도 됩니다 |
+| 21 | `section-21/sample-list-data.txt` | 입력 | 7단계 프롬프트의 `[sample-list-data.txt 내용 붙여 넣기]`(세 줄) | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 21 | `section-21/screen-spec.md` | 이어 하기 | 7단계에서 상태 전이표와 샘플 목록 확인을 더한 화면 명세, SECTION 22 구현의 입력. SECTION 21 실습 중에는 복사하지 말고 비교할 때만 여십시오 | `request-board/` |
+| 21 | `section-21/case-table-budget.md` | 결과 예시 | 사례 「다섯 열 표로 그린 비품 대여 목록을 카드형으로 되돌리기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 21 | `section-21/fix1-cause-screen-spec.md` · `section-21/fix1-screen-spec.md` · `section-21/fix2-cause-screen-spec.md` · `section-21/fix2-screen-spec.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①·②의 고치기 전 파일과 고친 뒤 파일 | 비교용이라 저장하지 않아도 됩니다 |
+| 21 | `section-21/prompts.md` | 프롬프트 | SECTION 21의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
+| 22 | `section-22/slice-memo-01.txt` | 이어 하기 | 2단계에서 적는 조각 메모에 사본 규칙을 더한 판. 같은 값이 3~5단계 프롬프트에 이미 들어 있습니다 | 확인용이라 저장하지 않아도 됩니다 |
+| 22 | `section-22/slice1-reply.md` · `section-22/slice2-reply.md` · `section-22/slice3-reply.md` | 결과 예시 | 3·4·5단계 프롬프트의 답변 | 비교용이라 저장하지 않아도 됩니다 |
+| 22 | `section-22/local-check-draft.md` | 결과 예시 | 5단계에서 처음 만들어진 local-check.md(결과 칸이 빈 판) | 비교용이라 저장하지 않아도 됩니다 |
+| 22 | `section-22/request-board/index.html` · `section-22/request-board/styles.css` · `section-22/request-board/app.js` | 이어 하기 | 3~5단계 프롬프트로 만드는 코드 세 파일, SECTION 23·24의 준비물. SECTION 22 실습 중에는 복사하지 말고 비교할 때만 여십시오 | `request-board/`(SECTION 23을 이 파일로 시작할 때는 `request-board-release-1/`) |
+| 22 | `section-22/request-board/local-check.md` | 이어 하기 | 6단계에서 사람이 여섯 시험을 모두 PASS로 적은 기록의 예, SECTION 23 1·2단계가 읽는 시험 기록 | `request-board/`(SECTION 23을 이 파일로 시작할 때는 `request-board-release-1/`) |
+| 22 | `section-22/case-symptoms.txt` | 입력 | 사례 프롬프트의 `[case-symptoms.txt 내용 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 22 | `section-22/case-failure-record.md` | 결과 예시 | 사례 「두 번 등록되고 사라지는 비품 요청을 조각별로 나눠 고치기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 22 | `section-22/failed-a3/app.js` | 입력 | 잘못된 결과를 바로잡는 대화 ①에서 A3이 실패하는 app.js(상태를 바꾼 뒤 저장하는 부분만 뺀 판) | `request-board-failed-a3/`에 `app.js`라는 이름으로, `section-22/request-board`의 index.html · styles.css와 함께 |
+| 22 | `section-22/fix1-cause.md` · `section-22/fix1.md` · `section-22/fix2-cause.md` · `section-22/fix2.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①·②의 원인 출력과 고친 출력값(②의 원인 출력은 기능을 더하지 않은 실행의 답변) | 비교용이라 저장하지 않아도 됩니다 |
+| 22 | `section-22/prompts.md` | 프롬프트 | SECTION 22의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
+| 23 | `section-23/release-manifest.txt` | 결과 예시 | 2단계 프롬프트의 출력 파일(배포 전 파일 목록) | 비교용이라 저장하지 않아도 됩니다 |
+| 23 | `section-23/release-check-step3.md` | 결과 예시 | 3단계 프롬프트의 출력 파일(배포 점검표의 빈칸 판) | 비교용이라 저장하지 않아도 됩니다 |
+| 23 | `section-23/release-check.md` | 이어 하기 | 4~6단계에서 배포와 시험을 마친 뒤 채운 점검표의 예, 7단계 판정 프롬프트가 읽는 기록, SECTION 24의 준비물, SECTION 25의 점검 자료 | `request-board-release-1/`(8단계에서 `request-board/`에도 복사) |
+| 23 | `section-23/release-judge.md` | 결과 예시 | 7단계 배포 완료 판정 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 23 | `section-23/local-check-not-run.md` | 입력 | [한 걸음 더] 멈춤 시험에서 2단계 프롬프트가 읽는 시험 기록(결과 칸이 빈 판) | `request-board-release-test/`에 `local-check.md`라는 이름으로 |
+| 23 | `section-23/result-stop.md` | 결과 예시 | [한 걸음 더] 멈춤 시험에서 목록을 만들지 않고 멈춘 답변 | 비교용이라 저장하지 않아도 됩니다 |
+| 23 | `section-23/case-event-rollback.md` | 결과 예시 | 사례 「행사 안내 페이지의 실패 두 건을 캐시와 실제 실패로 나누기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 23 | `section-23/fix1-cause.md` · `section-23/fix1.md` · `section-23/fix2-cause.md` · `section-23/fix2-check.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①·②의 원인 출력과 고친 출력값(①의 원인 출력은 시험 결과 칸을 비워 둔 실행의 답변) | 비교용이라 저장하지 않아도 됩니다 |
+| 23 | `section-23/prompts.md` | 프롬프트 | SECTION 23의 [프롬프트 입력] 모음 | 복사용이라 저장하지 않아도 됩니다 |
+| 24 | `section-24/monitor-memo-01.txt` | 이어 하기 | 1~2단계 메모 열한 줄에 공개 주소와 복구 담당 줄을 더한 열두 줄, 4단계 프롬프트의 `[모니터링 메모 붙여 넣기]` | 붙여 넣기용이라 저장하지 않아도 됩니다 |
+| 24 | `section-24/samples/page-normal.txt` · `section-24/samples/page-one-missing.txt` · `section-24/samples/access-failure.txt` | 입력 | 3단계에서 넣는 정상 · 주의 · 실패 샘플, 5단계 판정 시험의 입력 | `request-board/samples/` |
+| 24 | `section-24/samples-extra/page-with-instruction.txt` | 입력 | [한 걸음 더] 페이지 안의 지시문 시험의 입력(3단계에서 폴더째 복사) | `request-board/samples-extra/` |
+| 24 | `section-24/monitor-contract.md` | 이어 하기 | 4단계 프롬프트의 출력 파일, 5단계 판정 규칙, SECTION 25의 점검 자료 | `request-board/` |
+| 24 | `section-24/sample-check.md` | 결과 예시 | 5단계 프롬프트의 출력 파일(실습 폴더에서는 `samples/sample-check.md`) | 비교용이라 저장하지 않아도 됩니다 |
+| 24 | `section-24/sample-check-extra.md` | 결과 예시 | [한 걸음 더] 프롬프트의 출력 파일(실습 폴더에서는 `samples/sample-check-extra.md`) | 비교용이라 저장하지 않아도 됩니다 |
+| 24 | `section-24/case-false-alarm.md` | 결과 예시 | 사례 「화면 제목을 바꾼 다음 날 아침의 장애 알림 판정하기」 프롬프트의 출력값 | 비교용이라 저장하지 않아도 됩니다 |
+| 24 | `section-24/monitor-fix1-cause.md` · `section-24/monitor-fix1.md` · `section-24/monitor-fix2-cause.md` · `section-24/monitor-fix2.md` | 결과 예시 | 잘못된 결과를 바로잡는 대화 ①의 원인 출력과 고친 출력값, ②의 고치기 전 monitor-contract.md와 고친 판 | 비교용이라 저장하지 않아도 됩니다 |
+| 24 | `section-24/prompts.md` | 프롬프트 | SECTION 24의 [프롬프트 입력] 모음(6단계 예약 지침 포함) | 복사용이라 저장하지 않아도 됩니다 |
 | 25 | `section-25/risk-register.md` | 이어 하기 | SECTION 26 검토 패키지의 05번 파일 | `request-board/` |
 | 26 | `section-26/failure-log.md` | 입력 | 검토 패키지의 06번 파일 | `review-package-v1/` |
 | 26 | `section-26/rollback.md` | 입력 | 검토 패키지의 08번 파일 | `review-package-v1/` |
 
-## 연습 파일이 없는 SECTION
+같은 단계의 결과가 두 판으로 들어 있는 곳이 있습니다. SECTION 20의 `contract-step5.md`는 5단계 출력 그대로이고, `project-contract.md`는 6단계에서 계약 상태 한 줄을 DRAFT에서 APPROVED로 바꿔 저장한 완성본입니다. SECTION 21의 `screen-spec-step6.md`는 6단계 출력이고, `screen-spec.md`는 7단계에서 상태 전이표와 샘플 목록 확인을 더한 완성본입니다. SECTION 22의 `local-check-draft.md`는 5단계에서 처음 만들어진 결과 칸이 빈 기록이고, `request-board/local-check.md`는 브라우저에서 시험한 뒤 사람이 결과 칸을 채운 예시입니다. SECTION 23의 `release-check-step3.md`는 3단계의 빈칸 판이고, `release-check.md`는 배포와 시험을 마친 뒤 채운 기록의 예시입니다. 이 예시는 결과를 표 대신 목록으로 적어 빈칸 판과 칸 모양이 다릅니다. 다음 SECTION으로 이어 갈 때는 완성본을 쓰십시오.
 
-| SECTION | 이유 |
-|---|---|
-| 19 | `alert_state.md`는 이 SECTION에서 처음 만들어지는 파일이라 미리 드리지 않습니다. |
-| 22 | 코드 세 파일은 직접 만드는 단계입니다. 완성 코드를 넣으면 실습이 성립하지 않습니다. |
+SECTION 22의 `request-board` 폴더에 든 코드 세 파일은 이 책을 만들며 실행해 얻은 코드입니다. 같은 프롬프트라도 실행할 때마다 코드가 달라지므로 내 결과와 다를 수 있습니다. 바로잡는 대화 ①의 `failed-a3/app.js`는 이 폴더의 `app.js`에서 상태를 바꾼 뒤 저장하는 부분만 뺀 판이라 A3이 실패합니다. 내가 만든 index.html과는 맞지 않을 수 있으므로 연습용 index.html · styles.css와 함께 쓰십시오.
+
+SECTION 23의 `local-check-not-run.md`는 SECTION 22의 `local-check-draft.md`와 같은 내용이라 결과 칸이 모두 비어 있습니다. [한 걸음 더] 멈춤 시험에서 이 파일로 2단계 프롬프트를 실행하면 release-manifest.txt가 만들어지지 않는 것이 정상입니다.
+
+SECTION 23의 `release-check.md`에 적힌 공개 주소는 열리지 않는 예시 주소(example.invalid)입니다. 이 기록으로 7단계를 판정하면 첫째 증거가 「없음」, 판정이 「배포 미완료」로 나오는 것이 정상입니다. SECTION 24 6단계의 점검 지침도 연습용 주소로 실행하면 실패가 나옵니다. 직접 배포했다면 확인한 실제 주소와 배포 식별자로 바꿔 적으십시오.
 
 ## 실제 업무로 옮길 때
 
-연습 파일로 한 바퀴를 돌았다면, 같은 파일 이름을 그대로 두고 내용만 본인 업무 값으로 바꾸십시오. 파일 이름은 단계 사이의 계약이라서, 이름을 유지하면 프롬프트를 다시 쓰지 않아도 됩니다. 한 번에 여러 값을 바꾸지 말고 한 항목씩 바꾼 뒤 결과를 확인하시기 바랍니다.
+연습 파일로 한 번 끝까지 따라 했다면, 같은 파일 이름을 그대로 두고 내용만 본인 업무 값으로 바꾸십시오. 파일 이름은 단계 사이의 계약이라서, 이름을 유지하면 프롬프트를 다시 쓰지 않아도 됩니다. 한 번에 여러 값을 바꾸지 말고 한 항목씩 바꾼 뒤 결과를 확인하시기 바랍니다.

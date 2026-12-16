@@ -1,0 +1,18 @@
+# release-manifest.txt
+후보 폴더: request-board-release-1
+기준 시험: local-check.md A1~A6 PASS (2026-07-20)
+
+[배포]
+파일 이름 | 크기(내가 채움) | 확인한 내용
+index.html | | 고정 문구 「업무 요청 정리판」 있음(<title>과 <h1>), 「이 브라우저에만 저장됩니다」 있음(<p>). 부르는 파일: styles.css(<link href>)와 app.js(<script src>)를 폴더의 실제 파일 이름 styles.css, app.js와 대소문자까지 한 글자씩 비교해 일치. 화면의 build: rc1은 local-check.md의 시험 버전 build: rc1과 같음.
+styles.css | | index.html이 부르는 이름 styles.css와 실제 파일 이름이 일치. 외부 주소 참조 없음.
+app.js | | index.html이 부르는 이름 app.js와 실제 파일 이름이 일치. 외부 주소 참조 없음. 저장은 브라우저 localStorage만 사용.
+
+[제외]
+파일 이름 | 제외 이유
+CLAUDE.md | 작업 지침 문서이며 배포 파일(index.html, styles.css, app.js) 세 개가 아님
+project-contract.md | 계약 문서이며 배포 파일이 아님
+screen-spec.md | 화면 명세 문서이며 배포 파일이 아님
+local-check.md | 시험 기록 문서이며 배포 파일이 아님
+tests/acceptance.md | 시험 문서이며 배포 파일이 아님
+release-manifest.txt | 이 목록 자체이며 배포 파일이 아님
