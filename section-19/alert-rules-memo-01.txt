@@ -1,0 +1,46 @@
+알림 규칙 (SECTION 19 1~4단계 메모)
+
+[게이트] 점수를 매기기 전에 확인한다.
+- state가 UNCHANGED이면 점수를 매기지 않고 「기록」으로 보낸다.
+- state가 UNKNOWN이거나, confidence가 UNKNOWN 또는 LOW이거나, evidence_url이 없으면 점수를 매기지 않고 「시스템 점검」으로 보낸다.
+- 나머지(state가 NEW, CHANGED, REMOVED)만 점수표로 간다.
+
+[점수표] 게이트를 통과한 변화에만, 이 표만 쓴다.
+- watchlist 카드의 「중요 변화」에 해당함: +2
+- 새 마감이 판정 기준 날짜부터 7일 안: +2
+- 가격이 10% 이상 변함(정규화 값으로 계산): +2
+- 공식 원문의 근거 URL이 있음: +1
+- watchlist 카드의 「무시 변화」에 해당함: 다른 항목을 더하지 않고 -3
+
+[분류]
+- 3점 이상: 즉시 알림 후보 (5점 이상 HIGH, 3~4점 MEDIUM)
+- 1~2점: 일일 요약
+- 0점 이하: 기록
+- 게이트 실패: 시스템 점검
+
+[예산] watchlist의 하루 최대 알림과 조용한 시간을 지킨다.
+- 판정 기준 시각이 조용한 시간이면 즉시 알림 후보를 보류하고 suppress_reason: quiet_hours로 적는다.
+- 하루 최대를 넘으면 낮은 점수부터 일일 요약으로 옮기고 suppress_reason: daily_limit로 적는다.
+
+[알림 문구] 즉시 알림 후보마다 이 칸을 채운다.
+## Alert A01
+- watch_id:
+- severity:
+- change: 이전 값 → 현재 값
+- why_it_matters: 왜 중요한가
+- suggested_action: 사람이 확인할 일
+- evidence_url:
+- observed_at: changes 파일의 first_observed_at
+- dedupe_key:
+- delivery: PENDING_HUMAN_APPROVAL
+
+[중복 키] watch_id|current_normalized (changes 파일의 current_normalized 값 그대로)
+예: W01|KRW 21000 monthly
+
+[alert_state.md] 즉시 알림 후보마다 구역 하나를 적는다.
+## A01
+- dedupe_key:
+- watch_id:
+- first_alerted_at: 판정 기준 시각
+- last_alerted_at: 판정 기준 시각
+- delivery_status: PENDING_HUMAN_APPROVAL

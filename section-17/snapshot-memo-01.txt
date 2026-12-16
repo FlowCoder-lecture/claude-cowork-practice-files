@@ -1,0 +1,9 @@
+스냅샷 파일: 원문 파일 이름의 날짜마다 snapshots/YYYY-MM-DD.md 하나
+기록할 칸: observed_value, source_type, source_url, source_published_at, collected_at, timezone, status, evidence, error_message
+observed_value: 관찰 필드의 값을 원문 표기 그대로. 다른 줄의 설명을 덧붙이지 않음 (표기 맞추기는 다음 비교 단계에서 함)
+source_published_at: 원문의 게시 시각이나 갱신일을 원본 표기 그대로, 시간대 표기가 없으면 뒤에 (시간대 표기 없음)
+collected_at: 원문에 적힌 수집 시각을 YYYY-MM-DD HH:MM으로. 실행하는 날의 시계는 쓰지 않음. 수집 시각이 없으면 날짜와 time: unknown
+timezone: 수집 기준 시간대 Asia/Seoul
+status: OK(응답이 정상이고 관찰 필드의 값을 찾음. 시간대가 원문의 다른 줄에 있으면 evidence에 적고 OK), PARTIAL(값의 일부만 찾음), ERROR(접근 실패 또는 값을 찾지 못함) 가운데 하나
+evidence: 값을 읽은 자리를 짧게. 원문 전체를 복사하지 않음
+실패 처리: 접근에 실패한 대상은 이전 값을 복사하지 않고 observed_value를 비운 채 status: ERROR와 error_message에 이유
